@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATIVIDADE ESCOLARES</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:#f4f7ff;color:#172033}
+header{background:linear-gradient(135deg,#5b5ce2,#7c4dff);color:white;padding:28px 18px;text-align:center}
+header h1{margin:0;font-size:30px} header p{margin:8px 0 0}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:14px;background:white;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0001}
+nav button,.btn{border:0;border-radius:12px;padding:11px 15px;background:#eee;cursor:pointer;font-weight:bold}
+nav button.active,.btn{background:#5b5ce2;color:white}
+main{max-width:900px;margin:auto;padding:20px}
+section{display:none}.show{display:block}
+.hero{background:white;border-radius:20px;padding:24px;box-shadow:0 5px 20px #00000012;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:18px}
+.card{background:white;padding:20px;border-radius:18px;box-shadow:0 4px 15px #00000010;cursor:pointer}
+.card h3{margin-top:8px}.emoji{font-size:38px}
+.activity{background:white;border-radius:18px;padding:22px;margin-top:15px;box-shadow:0 4px 15px #0001}
+.option{display:block;width:100%;margin:9px 0;padding:13px;border:2px solid #ddd;background:#fff;border-radius:12px;text-align:left;cursor:pointer}
+.option:hover{border-color:#5b5ce2}.correct{background:#d9f8df!important;border-color:#35a853!important}.wrong{background:#ffe0e0!important;border-color:#e33!important}
+#score{font-size:22px;font-weight:bold}.progress{height:14px;background:#ddd;border-radius:10px;overflow:hidden}.bar{height:100%;background:#5b5ce2;width:0%}
+footer{text-align:center;padding:30px;color:#667}
+
+#loginScreen{position:fixed;inset:0;background:linear-gradient(135deg,#5b5ce2,#7c4dff);display:flex;align-items:center;justify-content:center;padding:20px;z-index:100}
+.loginBox{background:white;width:min(420px,100%);padding:28px;border-radius:24px;box-shadow:0 15px 40px #0004;text-align:center}
+.loginBox h2{margin-top:0}.loginBox input{width:100%;padding:14px;margin:7px 0;border:2px solid #ddd;border-radius:12px;font-size:16px}
+.loginBox button{width:100%;padding:14px;margin-top:10px;border:0;border-radius:12px;background:#5b5ce2;color:white;font-weight:bold;font-size:16px;cursor:pointer}
+#loginMsg{min-height:22px;color:#d33;font-weight:bold}.userBadge{font-size:14px;margin-top:8px}
+.logout{background:#e85d5d!important}
+</style>
+</head>
+<body>
+<div id="loginScreen">
+  <div class="loginBox">
+    <div style="font-size:48px">📚</div>
+    <h2>ATIVIDADE ESCOLARES</h2>
+    <p>Entre para começar a estudar.</p>
+    <input id="loginUser" type="text" placeholder="Usuário" autocomplete="username">
+    <input id="loginPass" type="password" placeholder="Senha" autocomplete="current-password">
+    <button onclick="login()">Entrar</button>
+    <button onclick="registerUser()" style="background:#eee;color:#333">Criar conta</button>
+    <p id="loginMsg"></p>
+  </div>
+</div>
+
+<header><h1>📚 ATIVIDADE ESCOLARES</h1><p>Aprender pode ser divertido!</p><div id="userBadge" class="userBadge"></div><button class="btn logout" onclick="logout()">Sair</button></header>
+
+<nav>
+<button class="active" onclick="show('inicio',this)">🏠 Início</button>
+<button onclick="show('materias',this)">📚 Matérias</button>
+<button onclick="show('atividades',this)">✏️ Atividades</button>
+<button onclick="show('progresso',this)">🏆 Progresso</button>
+</nav>
+
+<main>
+<section id="inicio" class="show">
+<div class="hero">
+<h2>Olá, estudante! 👋</h2>
+<p>Escolha uma matéria e comece a aprender.</p>
+<button class="btn" onclick="show('materias')">Começar agora</button>
+</div>
+<div class="cards">
+<div class="card" onclick="openSubject('Matemática')"><div class="emoji">🧮</div><h3>Matemática</h3><p>Números e desafios.</p></div>
+<div class="card" onclick="openSubject('Português')"><div class="emoji">📖</div><h3>Português</h3><p>Leitura e palavras.</p></div>
+<div class="card" onclick="openSubject('Ciências')"><div class="emoji">🔬</div><h3>Ciências</h3><p>Descubra o mundo.</p></div>
+<div class="card" onclick="openSubject('História e Geografia')"><div class="emoji">🌎</div><h3>História e Geografia</h3><p>Conheça o nosso mundo.</p></div>
+</div>
+</section>
+
+<section id="materias">
+<h2>📚 Matérias</h2>
+<div class="cards">
+<div class="card" onclick="openSubject('Matemática')"><div class="emoji">🧮</div><h3>Matemática</h3></div>
+<div class="card" onclick="openSubject('Português')"><div class="emoji">📖</div><h3>Português</h3></div>
+<div class="card" onclick="openSubject('Ciências')"><div class="emoji">🔬</div><h3>Ciências</h3></div>
+<div class="card" onclick="openSubject('História e Geografia')"><div class="emoji">🌎</div><h3>História e Geografia</h3></div>
+</div>
+</section>
+
+<section id="atividades">
+<h2>✏️ Atividades</h2>
+<div id="quiz"></div>
+</section>
+
+<section id="progresso">
+<h2>🏆 Meu progresso</h2>
+<div class="activity">
+<p id="score">Pontos: 0</p>
+<div class="progress"><div id="bar" class="bar"></div></div>
+<p>Continue praticando para melhorar sua pontuação! ⭐</p>
+</div>
+</section>
+</main>
+<footer>ATIVIDADE ESCOLARES • Aprender, praticar e evoluir 📚</footer>
+
+<script>
+
+let currentUser = sessionStorage.getItem("currentUser") || "";
+function getUsers(){ return JSON.parse(localStorage.getItem("users") || "{}"); }
+function saveUsers(users){ localStorage.setItem("users", JSON.stringify(users)); }
+function registerUser(){
+  const u=document.getElementById("loginUser").value.trim();
+  const p=document.getElementById("loginPass").value;
+  const msg=document.getElementById("loginMsg");
+  if(u.length<3 || p.length<4){msg.textContent="Use pelo menos 3 caracteres no usuário e 4 na senha.";return;}
+  const users=getUsers();
+  if(users[u]){msg.textContent="Esse usuário já existe.";return;}
+  users[u]={password:p,score:0};
+  saveUsers(users);
+  currentUser=u; sessionStorage.setItem("currentUser",u);
+  enterApp();
+}
+function login(){
+  const u=document.getElementById("loginUser").value.trim();
+  const p=document.getElementById("loginPass").value;
+  const users=getUsers(), msg=document.getElementById("loginMsg");
+  if(users[u] && users[u].password===p){
+    currentUser=u; sessionStorage.setItem("currentUser",u); enterApp();
+  } else msg.textContent="Usuário ou senha incorretos.";
+}
+function enterApp(){
+  document.getElementById("loginScreen").style.display="none";
+  document.getElementById("userBadge").textContent="👤 "+currentUser;
+  score=Number((getUsers()[currentUser]||{}).score||0);
+  updateProgress();
+}
+function logout(){
+  sessionStorage.removeItem("currentUser"); currentUser="";
+  document.getElementById("loginScreen").style.display="flex";
+  document.getElementById("loginUser").value="";
+  document.getElementById("loginPass").value="";
+  document.getElementById("loginMsg").textContent="";
+}
+
+const questions=[
+{subject:"Matemática",q:"Quanto é 7 + 5?",a:["10","12","13","15"],c:1},
+{subject:"Matemática",q:"Quanto é 9 × 3?",a:["18","21","27","30"],c:2},
+{subject:"Português",q:"Qual palavra é um animal?",a:["Casa","Cachorro","Mesa","Livro"],c:1},
+{subject:"Português",q:"Qual é o plural de 'flor'?",a:["flors","flores","flore","floris"],c:1},
+{subject:"Ciências",q:"Qual parte da planta geralmente absorve água do solo?",a:["Flor","Folha","Raiz","Fruto"],c:2},
+{subject:"História e Geografia",q:"Qual é o planeta em que vivemos?",a:["Marte","Terra","Júpiter","Vênus"],c:1}
+];
+let score=0,answered=0;
+function show(id,btn){
+ document.querySelectorAll("section").forEach(s=>s.classList.remove("show"));
+ document.getElementById(id).classList.add("show");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(btn) btn.classList.add("active");
+ if(id==="progresso") updateProgress();
+}
+function openSubject(subject){
+ show("atividades");
+ const qs=questions.filter(x=>x.subject===subject);
+ document.getElementById("quiz").innerHTML=`<h3>${subject}</h3>`+
+ qs.map((x,i)=>`<div class="activity"><h3>${i+1}. ${x.q}</h3>`+
+ x.a.map((o,j)=>`<button class="option" onclick="answer(this,${j===x.c},${i},'${subject}')">${o}</button>`).join("")+
+ `<p id="msg-${subject}-${i}"></p></div>`).join("");
+}
+function answer(btn,ok,i,subject){
+ const box=btn.parentElement;
+ if(box.dataset.done)return;
+ box.dataset.done="1"; answered++;
+ if(ok){btn.classList.add("correct");score+=10;document.getElementById(`msg-${subject}-${i}`).textContent="✅ Muito bem!";}
+ else{btn.classList.add("wrong");score=Math.max(0,score);document.getElementById(`msg-${subject}-${i}`).textContent="💡 Tente novamente na próxima!";}
+ if(currentUser){ const users=getUsers(); users[currentUser].score=score; saveUsers(users); } updateProgress();
+}
+function updateProgress(){
+ document.getElementById("score").textContent="Pontos: "+score;
+ document.getElementById("bar").style.width=Math.min(100,score)+"%";
+}
+updateProgress(); if(currentUser) enterApp();
+</script>
+</body>
+</html>
